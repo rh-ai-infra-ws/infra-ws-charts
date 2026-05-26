@@ -1,0 +1,13 @@
+# Job that applies nvidia.com/device-plugin.config on GPU nodes (time-slicing lab step).
+nodeLabel:
+  enabled: true
+  namespace: nvidia-gpu-operator
+  serviceAccountName: gpu-node-label-sa
+  image: image-registry.openshift-image-registry.svc:5000/openshift/cli:latest
+  syncWave: "3"
+  # Nodes to label (must match nvidia.com/gpu.product from GFD before time-slicing suffix).
+  nodeSelector: nvidia.com/gpu.product=NVIDIA-L4
+  labelKey: nvidia.com/device-plugin.config
+  labelValue: NVIDIA-L4
+  maxAttempts: 60
+  retryIntervalSeconds: 30

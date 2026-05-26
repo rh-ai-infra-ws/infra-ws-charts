@@ -1,0 +1,15 @@
+apiVersion: v2
+name: module1
+description: Operator to Install Openshift AI in a OCP Cluster
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - module1
+  - openshift-ai
+  - olm
+  - openshift
+maintainers: 
+  - name: Asier Cidon
+    email: acidonpe@redhat.com
+    url: https://github.com/acidonpe

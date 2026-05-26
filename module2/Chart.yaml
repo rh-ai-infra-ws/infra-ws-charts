@@ -1,0 +1,14 @@
+apiVersion: v2
+name: module2
+description: Operator to Install GPU Operator NVIDIA in a OCP Cluster for OpenShift AI
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - module2
+  - GPUaaS
+  - GPUOperator
+maintainers: 
+  - name: Asier Cidon
+    email: acidonpe@redhat.com
+    url: https://github.com/acidonpe

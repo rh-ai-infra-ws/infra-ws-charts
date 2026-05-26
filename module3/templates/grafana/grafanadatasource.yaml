@@ -1,0 +1,34 @@
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDatasource
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+    argocd.argoproj.io/sync-wave: '2'
+  labels:
+    app.kubernetes.io/instance: grafana
+  name: user-workload-monitoring
+  namespace: grafana
+spec:
+  allowCrossNamespaceImport: false
+  datasource:
+    access: proxy
+    database: prometheus
+    isDefault: true
+    jsonData:
+      httpHeaderName1: Authorization
+      timeInterval: 5s
+      tlsSkipVerify: true
+    name: Prometheus
+    secureJsonData:
+      httpHeaderValue1: 'Bearer ${token}'
+    type: prometheus
+    url: 'https://thanos-querier.openshift-monitoring.svc:9091'
+  instanceSelector:
+    matchLabels:
+      app.kubernetes.io/instance: grafana
+  valuesFrom:
+    - targetPath: secureJsonData.httpHeaderValue1
+      valueFrom:
+        secretKeyRef:
+          key: token
+          name: grafana-auth-secret

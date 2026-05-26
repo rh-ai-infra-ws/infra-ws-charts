@@ -1,0 +1,33 @@
+# OpenShift user workload monitoring: Prometheus Operator in openshift-user-workload-monitoring
+# scrapes ServiceMonitor/PodMonitor in your namespaces. Requires the Application to sync into
+# openshift-monitoring (cluster admin / elevated RBAC for OpenShift GitOps).
+monitoring:
+  userWorkload:
+    enabled: true
+    syncWave: "0"
+    # Full content of config.yaml in cluster-monitoring-config. Must include enableUserWorkload.
+    # If the cluster already customizes this ConfigMap, merge those keys into this string.
+    configYaml: |
+      enableUserWorkload: true
+
+# Namespace for the Grafana custom resource (Grafana instance).
+grafana:
+  namespace: grafana
+  # Create Namespace before Grafana CR (set false if the namespace already exists).
+  createNamespace: true
+  # Deploy a Grafana custom resource (requires CRDs from the operator; install/upgrade operator first,
+  # or install this chart twice: once with grafana.enabled=false, then with operator.enabled=false).
+  enabled: true
+  name: grafana
+  # Labels on the Grafana CR; dashboards/datasources use instanceSelector to match.
+  instanceLabels:
+    dashboards: grafana
+  # Pass-through to spec (Grafana operator v5 / grafana.integreatly.org/v1beta1).
+  # For production, prefer spec.config.security using a secret reference (see operator docs: Admin Credentials Secret).
+  spec:
+    config:
+      log:
+        mode: console
+      security:
+        admin_user: root
+        admin_password: changeme

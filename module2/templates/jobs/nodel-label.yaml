@@ -1,0 +1,73 @@
+{{- if .Values.nodeLabel.enabled }}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ .Values.nodeLabel.serviceAccountName }}
+  namespace: {{ .Values.nodeLabel.namespace }}
+  annotations:
+    argocd.argoproj.io/sync-wave: {{ .Values.nodeLabel.syncWave | quote }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ .Values.nodeLabel.serviceAccountName }}
+  annotations:
+    argocd.argoproj.io/sync-wave: {{ .Values.nodeLabel.syncWave | quote }}
+rules:
+  - apiGroups: [""]
+    resources: ["nodes"]
+    verbs: ["get", "list", "patch", "update"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ .Values.nodeLabel.serviceAccountName }}
+  annotations:
+    argocd.argoproj.io/sync-wave: {{ .Values.nodeLabel.syncWave | quote }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: {{ .Values.nodeLabel.serviceAccountName }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ .Values.nodeLabel.serviceAccountName }}
+    namespace: {{ .Values.nodeLabel.namespace }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-label-gpu-nodes
+  namespace: {{ .Values.nodeLabel.namespace }}
+  annotations:
+    argocd.argoproj.io/sync-wave: {{ .Values.nodeLabel.syncWave | quote }}
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: Never
+      serviceAccountName: {{ .Values.nodeLabel.serviceAccountName }}
+      containers:
+        - name: label-gpu-nodes
+          image: {{ .Values.nodeLabel.image }}
+          command:
+            - /bin/bash
+            - -c
+            - |
+              set -euo pipefail
+              SELECTOR="{{ .Values.nodeLabel.nodeSelector }}"
+              LABEL="{{ .Values.nodeLabel.labelKey }}={{ .Values.nodeLabel.labelValue }}"
+              MAX_ATTEMPTS={{ .Values.nodeLabel.maxAttempts }}
+              SLEEP_SECONDS={{ .Values.nodeLabel.retryIntervalSeconds }}
+              for attempt in $(seq 1 "${MAX_ATTEMPTS}"); do
+                if oc get nodes -l "${SELECTOR}" --no-headers 2>/dev/null | grep -q .; then
+                  oc label --overwrite node -l "${SELECTOR}" "${LABEL}"
+                  echo "Labeled nodes matching ${SELECTOR} with ${LABEL}"
+                  exit 0
+                fi
+                echo "Attempt ${attempt}/${MAX_ATTEMPTS}: no nodes match ${SELECTOR}; retrying in ${SLEEP_SECONDS}s"
+                sleep "${SLEEP_SECONDS}"
+              done
+              echo "Timed out waiting for nodes with selector ${SELECTOR}"
+              exit 1
+{{- end }}

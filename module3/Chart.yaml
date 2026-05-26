@@ -1,0 +1,17 @@
+apiVersion: v2
+name: module3
+description: Operator to Install LLM-D monitoring components in an OCP Cluster
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - module3
+  - openshift-ai
+  - olm
+  - llm-d
+  - monitoring
+  - openshift
+maintainers: 
+  - name: Asier Cidon
+    email: acidonpe@redhat.com
+    url: https://github.com/acidonpe
