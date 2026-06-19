@@ -120,13 +120,7 @@ nodeLabel:
 From the repository root:
 
 ```bash
-helm install module2 ./module2 --namespace nvidia-gpu-operator
-```
-
-Helm creates resources in the namespaces defined in the manifests (`openshift-nfd`, `nvidia-gpu-operator`) and cluster-scoped objects (`ClusterPolicy`, ClusterRole for the Job). Use a single release name per environment; upgrading reapplies changed templates.
-
-```bash
-helm upgrade module2 ./module2
+helm template ./module2 | oc apply -f -
 ```
 
 ### GitOps (Argo CD)

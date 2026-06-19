@@ -1,4 +1,4 @@
-# module1 — Red Hat OpenShift AI platform
+# Module1 — Red Hat OpenShift AI platform
 
 Helm chart for **Module 1** of the OpenShift AI infrastructure workshop: install the **Red Hat OpenShift AI** meta-operator (RHODS), subscribe to **OpenShift Service Mesh 3** (dependency for several AI serving patterns), and apply a **`DataScienceCluster`** profile that turns on the core lab components.
 
@@ -108,13 +108,7 @@ To customize the platform, edit the manifests under `templates/` (subscriptions,
 ### Helm
 
 ```bash
-helm install module1 ./module1
-```
-
-Resources land in `redhat-ods-operator`, `openshift-operators`, and cluster scope for `DataScienceCluster`. Upgrade with:
-
-```bash
-helm upgrade module1 ./module1
+helm template ./module1 | oc apply -f -
 ```
 
 ### GitOps (Argo CD)

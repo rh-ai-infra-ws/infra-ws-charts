@@ -27,9 +27,9 @@ module1  →  module2  →  module3
 From this repository root:
 
 ```bash
-helm install module1 ./module1
-helm install module2 ./module2
-helm install grafana ./module3   # release name "grafana" matches Grafana instance labels
+helm template ./module1 | oc apply -f -
+helm template ./module2 | oc apply -f -
+helm template ./module3 | oc apply -f -
 ```
 
 Before **module3**, create the Prometheus token secret the datasource expects (see [module3/README.md](./module3/README.md)).

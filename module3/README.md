@@ -34,7 +34,7 @@ Use Helm release name **`grafana`** so instance labels match the datasource and 
 oc create secret generic grafana-auth-secret -n grafana \
   --from-literal=token="<prometheus-bearer-token>"
 
-helm install grafana ./module3
+helm template ./module3 | oc apply -f -
 ```
 
 If Grafana CRDs are not ready on first install, set `grafana.enabled: false`, upgrade once the operator CSV is installed, then set `grafana.enabled: true` again.
