@@ -7,8 +7,6 @@ apiVersion: operators.coreos.com/v1alpha2
 kind: OperatorGroup
 metadata:
   generateName: redhat-ods-operator-
-  annotations:
-    olm.providedAPIs: 'Auth.v1alpha1.services.platform.opendatahub.io,DSCInitialization.v1.dscinitialization.opendatahub.io,DSCInitialization.v2.dscinitialization.opendatahub.io,Dashboard.v1alpha1.components.platform.opendatahub.io,DataScienceCluster.v1.datasciencecluster.opendatahub.io,DataScienceCluster.v2.datasciencecluster.opendatahub.io,DataSciencePipelines.v1alpha1.components.platform.opendatahub.io,FeastOperator.v1alpha1.components.platform.opendatahub.io,FeatureTracker.v1.features.opendatahub.io,GatewayConfig.v1alpha1.services.platform.opendatahub.io,HardwareProfile.v1.infrastructure.opendatahub.io,HardwareProfile.v1alpha1.infrastructure.opendatahub.io,Kserve.v1alpha1.components.platform.opendatahub.io,Kueue.v1alpha1.components.platform.opendatahub.io,LlamaStackOperator.v1alpha1.components.platform.opendatahub.io,MLflowOperator.v1alpha1.components.platform.opendatahub.io,ModelController.v1alpha1.components.platform.opendatahub.io,ModelRegistry.v1alpha1.components.platform.opendatahub.io,ModelsAsService.v1alpha1.components.platform.opendatahub.io,Monitoring.v1alpha1.services.platform.opendatahub.io,Ray.v1alpha1.components.platform.opendatahub.io,Trainer.v1alpha1.components.platform.opendatahub.io,TrainingOperator.v1alpha1.components.platform.opendatahub.io,TrustyAI.v1alpha1.components.platform.opendatahub.io,Workbenches.v1alpha1.components.platform.opendatahub.io'
   name: redhat-ods-operator
   namespace: redhat-ods-operator
 spec: {}
